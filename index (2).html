@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dirgh & Shruti — 2 Years 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #f5f0e8; color: #2c2420; font-family: 'Jost', sans-serif; font-weight: 300; min-height: 100vh; overflow-x: hidden; }
+
+/* PETALS */
+.petals-container { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.petal { position: absolute; top: -30px; font-size: var(--sz, 14px); animation: fall var(--d, 8s) linear infinite var(--delay, 0s); opacity: 0; }
+@keyframes fall { 0% { transform: translateX(0) translateY(-30px) rotate(0deg); opacity:0;} 8%{opacity:.5;} 50%{transform:translateX(var(--drift,30px)) translateY(50vh) rotate(360deg);} 92%{opacity:.3;} 100%{transform:translateX(calc(var(--drift,30px)*2)) translateY(110vh) rotate(720deg);opacity:0;}}
+
+/* HEARTS */
+.hearts-container { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.fheart { position: absolute; bottom: -40px; font-size: var(--sz,14px); animation: floatUp var(--d,10s) ease-in infinite var(--delay,0s); opacity:0; color:#c4a882;}
+@keyframes floatUp{0%{transform:translateY(0) scale(1);opacity:0;}15%{opacity:.4;}80%{opacity:.2;}100%{transform:translateY(-110vh) scale(.5);opacity:0;}}
+
+main { position: relative; z-index: 2; }
+
+/* HERO */
+.hero { min-height: 100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:4rem 2rem; position:relative; background: linear-gradient(160deg, #f7f2ea 0%, #f0e8da 50%, #f5f0e8 100%); }
+.hero-glow { position:absolute; width:800px; height:800px; border-radius:50%; background:radial-gradient(circle,rgba(180,150,110,.15) 0%,transparent 65%); top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; animation:glowPulse 4s ease-in-out infinite;}
+@keyframes glowPulse{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1);}}
+
+.anniversary-label { font-family:'Jost',sans-serif; font-weight:200; font-size:11px; letter-spacing:.42em; text-transform:uppercase; color:#9c7d5a; margin-bottom:2rem; animation:fadeUp 1.2s ease both; }
+.names { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(3.5rem,10vw,7rem); line-height:1; color:#2c2420; animation:fadeUp 1.2s ease .25s both; }
+.names .amp { font-style:italic; color:#9c7d5a; font-size:.7em; vertical-align:middle; margin:0 .1em; animation:ampPulse 3s ease-in-out infinite 1.5s;}
+@keyframes ampPulse{0%,100%{color:#9c7d5a;}50%{color:#c4a070;}}
+.tagline { font-family:'Cormorant Garamond',serif; font-size:clamp(1rem,2.5vw,1.25rem); font-style:italic; color:#b8a08a; margin-top:.8rem; animation:fadeUp 1.2s ease .4s both; letter-spacing:.04em;}
+.date-line { font-family:'Jost',sans-serif; font-weight:200; font-size:12px; letter-spacing:.32em; color:#a89278; margin-top:1.2rem; animation:fadeUp 1.2s ease .5s both;}
+.heart-divider { margin:2.5rem auto; display:flex; align-items:center; gap:1rem; animation:fadeUp 1.2s ease .6s both;}
+.heart-divider::before,.heart-divider::after{content:'';display:block;width:80px;height:.5px;}
+.heart-divider::before{background:linear-gradient(to right,transparent,#b89a72);}
+.heart-divider::after{background:linear-gradient(to left,transparent,#b89a72);}
+.heart-icon{color:#b89a72;font-size:22px;animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+.counter{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.8vw,1.3rem);font-weight:300;font-style:italic;color:#7a6248;animation:fadeUp 1.2s ease .8s both;line-height:2;}
+.stats-row{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem;animation:fadeUp 1.2s ease 1s both;}
+.stat-pill{text-align:center;padding:.8rem 1.5rem;border:.5px solid rgba(156,125,90,.25);background:rgba(255,248,238,.6);}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:#9c7d5a;display:block;}
+.stat-lbl{font-family:'Jost',sans-serif;font-weight:200;font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:#b8a08a;display:block;margin-top:2px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;animation:fadeUp 1s ease 2s both;}
+.scroll-hint span{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#c2aa8c;}
+.scroll-line{width:.5px;height:40px;background:linear-gradient(to bottom,#b89a72,transparent);animation:scrollPulse 1.5s ease-in-out infinite;}
+@keyframes scrollPulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+/* SECTIONS */
+.section{max-width:740px;margin:0 auto;padding:6rem 2rem;}
+.section-label{font-family:'Jost',sans-serif;font-weight:200;font-size:10px;letter-spacing:.45em;text-transform:uppercase;color:#9c7d5a;margin-bottom:3rem;text-align:center;}
+
+/* QUOTE */
+.quote-banner{background:rgba(255,248,238,.85);border-left:2px solid #b89a72;padding:2.5rem 3rem;margin:0 auto 6rem;max-width:740px;opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;}
+.quote-banner.visible{opacity:1;transform:translateY(0);}
+.quote-banner p{font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,3vw,1.55rem);font-style:italic;font-weight:300;color:#5a4030;line-height:1.8;}
+.quote-banner .quote-attr{font-family:'Jost',sans-serif;font-weight:200;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:#a89278;margin-top:1rem;display:block;}
+
+/* LETTER */
+.letter-card{border:.5px solid rgba(156,125,90,.3);padding:3.5rem;position:relative;background:rgba(255,248,238,.8);opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease;}
+.letter-card.visible{opacity:1;transform:translateY(0);}
+.letter-card::before{content:'\201C';position:absolute;top:1.2rem;left:2rem;font-family:'Cormorant Garamond',serif;font-size:5rem;color:rgba(156,125,90,.15);line-height:1;}
+.letter-opening{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;font-style:normal;color:#2c2420;margin-bottom:1.4rem;letter-spacing:.02em;}
+.letter-opening .shruti-name{color:#9c7d5a;font-style:italic;}
+.letter-text{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;line-height:2.15;color:#3a2e28;font-style:italic;}
+.letter-sign{margin-top:2.5rem;text-align:right;font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;color:#9c7d5a;}
+
+/* PROMISES */
+.promise-strip{max-width:740px;margin:0 auto;padding:0 2rem 5rem;}
+.promise-inner{display:flex;gap:0;border:.5px solid rgba(156,125,90,.2);overflow:hidden;opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease;flex-wrap:wrap;}
+.promise-inner.visible{opacity:1;transform:translateY(0);}
+.promise-item{flex:1;min-width:180px;padding:2rem 1.5rem;text-align:center;border-right:.5px solid rgba(156,125,90,.15);background:rgba(255,248,238,.5);transition:background .3s;}
+.promise-item:last-child{border-right:none;}
+.promise-item:hover{background:rgba(255,248,238,.95);}
+.promise-emoji{font-size:1.4rem;display:block;margin-bottom:.6rem;}
+.promise-text{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:#5a4030;line-height:1.7;}
+
+/* REASONS */
+.reasons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;}
+.reason-card{border:.5px solid rgba(156,125,90,.2);padding:1.8rem 1.5rem;background:rgba(255,248,238,.6);text-align:center;opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease,background .3s;}
+.reason-card:hover{background:rgba(255,248,238,.95);}
+.reason-card.visible{opacity:1;transform:translateY(0);}
+.reason-icon{font-size:1.6rem;margin-bottom:.8rem;display:block;animation:iconFloat 3s ease-in-out infinite;}
+@keyframes iconFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.reason-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:#2c2420;margin-bottom:.4rem;}
+.reason-text{font-family:'Jost',sans-serif;font-size:.82rem;font-weight:300;color:#8a7060;line-height:1.8;}
+
+.ornament{text-align:center;color:#c2aa8c;font-size:1.1rem;letter-spacing:.6em;opacity:.45;padding:1rem 0;}
+
+/* TIMELINE */
+.timeline-wrap{max-width:680px;margin:0 auto;padding:4rem 2rem 6rem;}
+.timeline{position:relative;padding-left:2.2rem;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:.5px;background:linear-gradient(to bottom,transparent,rgba(156,125,90,.5) 10%,rgba(156,125,90,.5) 90%,transparent);}
+.timeline-item{position:relative;margin-bottom:4rem;opacity:0;transform:translateX(-24px);transition:opacity .7s ease,transform .7s ease;}
+.timeline-item.visible{opacity:1;transform:translateX(0);}
+.timeline-dot{position:absolute;left:-2.52rem;top:.35rem;width:10px;height:10px;border-radius:50%;background:#b89a72;border:2px solid #f5f0e8;animation:dotPing 2.5s ease-out infinite;}
+@keyframes dotPing{0%{box-shadow:0 0 0 0 rgba(184,154,114,.5);}70%{box-shadow:0 0 0 8px rgba(184,154,114,0);}100%{box-shadow:0 0 0 0 rgba(184,154,114,0);}}
+.timeline-date{font-family:'Jost',sans-serif;font-weight:200;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:#9c7d5a;margin-bottom:.4rem;}
+.timeline-tag{display:inline-block;font-family:'Jost',sans-serif;font-size:9px;font-weight:300;letter-spacing:.3em;text-transform:uppercase;color:#9c7d5a;border:.5px solid rgba(156,125,90,.35);padding:3px 10px;margin-bottom:.5rem;}
+.timeline-title{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:400;color:#2c2420;margin-bottom:.5rem;line-height:1.2;}
+.timeline-desc{font-family:'Jost',sans-serif;font-weight:300;font-size:.88rem;color:#8a7060;line-height:1.9;}
+
+/* CHOOSE YOU */
+.choose-section{max-width:680px;margin:0 auto;padding:3rem 2rem;}
+.choose-card{border:.5px solid rgba(156,125,90,.3);padding:4rem 2.5rem;background:linear-gradient(135deg,rgba(255,248,238,.9),rgba(245,238,225,.7));position:relative;overflow:hidden;opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease;text-align:center;}
+.choose-card.visible{opacity:1;transform:translateY(0);}
+.choose-card::before{content:'♥';position:absolute;font-size:14rem;color:rgba(156,125,90,.04);top:-3rem;left:-2rem;line-height:1;pointer-events:none;animation:bgHeartPulse 5s ease-in-out infinite;}
+.choose-card::after{content:'♥';position:absolute;font-size:10rem;color:rgba(156,125,90,.04);bottom:-2rem;right:-1rem;line-height:1;pointer-events:none;animation:bgHeartPulse 5s ease-in-out infinite 2.5s;}
+@keyframes bgHeartPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+.choose-line{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,3.5vw,1.8rem);font-style:italic;font-weight:300;color:#4a3428;line-height:2;display:block;opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease;}
+.choose-line.visible{opacity:1;transform:translateY(0);}
+.choose-line.highlight{color:#9c7d5a;font-weight:400;font-size:clamp(1.6rem,4vw,2.2rem);}
+.choose-heart{font-size:2rem;display:block;margin-top:1.2rem;animation:pulse 2s ease-in-out infinite;opacity:0;transition:opacity .7s ease 1.2s;}
+.choose-heart.visible{opacity:1;}
+
+/* DREAMY CLOSING */
+.dreamy-section{max-width:680px;margin:0 auto;padding:2rem 2rem 4rem;text-align:center;}
+.dreamy-card{background:rgba(255,248,238,.6);border:.5px solid rgba(156,125,90,.15);padding:3rem 2.5rem;opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease;}
+.dreamy-card.visible{opacity:1;transform:translateY(0);}
+.dreamy-card p{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2.8vw,1.4rem);font-style:italic;font-weight:300;color:#5a4030;line-height:2.1;}
+.dreamy-card .dreamy-sign{margin-top:1.5rem;font-family:'Jost',sans-serif;font-weight:200;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:#a89278;display:block;}
+
+/* VOW */
+.vow-section{max-width:680px;margin:0 auto;padding:1rem 2rem 5rem;text-align:center;}
+.vow-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,3.2vw,1.6rem);font-style:italic;font-weight:300;color:#5a4030;line-height:1.9;opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease;}
+.vow-text.visible{opacity:1;transform:translateY(0);}
+
+/* FOOTER */
+footer{text-align:center;padding:4rem 2rem 5rem;border-top:.5px solid rgba(156,125,90,.2);background:linear-gradient(to bottom,rgba(235,225,210,.4),rgba(240,232,218,.6));}
+.footer-names{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;font-style:italic;color:#6b5040;}
+.footer-date{font-family:'Jost',sans-serif;font-weight:200;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:#a89278;margin-top:1rem;}
+.footer-msg{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:#b8a08a;margin-top:1.2rem;}
+.final-heart{margin-top:2rem;color:#b89a72;font-size:28px;animation:pulse 2s ease-in-out infinite;display:block;}
+</style>
+</head>
+<body>
+
+<div class="petals-container" id="petals"></div>
+<div class="hearts-container" id="hearts"></div>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <p class="anniversary-label">Two years of forever</p>
+    <h1 class="names">Dirgh <span class="amp">&</span> Shruti</h1>
+    <p class="tagline">a love story still being written</p>
+    <p class="date-line">11 May 2024 &nbsp;—&nbsp; 11 May 2026</p>
+    <div class="heart-divider"><span class="heart-icon">♥</span></div>
+    <p class="counter" id="counter">Loading...</p>
+    <div class="stats-row" id="stats-row"></div>
+    <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+  </section>
+
+  <!-- QUOTE -->
+  <div style="padding:0 2rem;">
+    <div class="quote-banner" id="qb">
+      <p>"In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine."</p>
+      <span class="quote-attr">— Maya Angelou</span>
+    </div>
+  </div>
+
+  <!-- LETTER -->
+  <section class="section" style="padding-top:2rem;">
+    <p class="section-label">A letter for you</p>
+    <div class="letter-card" id="letter">
+      <p class="letter-opening">My dearest <span class="shruti-name">Shruti,</span></p>
+      <p class="letter-text">
+        Two years ago, on a day I never want to forget, you walked into my life and quietly made it whole. I didn't know then that a single moment could hold the weight of everything — but with you, every ordinary day became something I wanted to remember forever.<br><br>
+        I think about how effortlessly you became the best part of my world. The way you laugh — fully, without holding back. The way you listen, really listen, like what I'm saying matters more than anything else. The way you make even the most mundane Tuesday feel like somewhere worth being.<br><br>
+        Every laugh we've shared, every quiet evening, every little glance across a crowded room — each one lives in me like a favourite song I never grow tired of. You are the reason time feels both too fast and beautifully full.<br><br>
+        I love the way you make even the simplest moments feel like magic. I love that I get to be the one standing beside you, through every season, every chapter. And I love that our story — this beautiful, honest, tender thing we've built — is still being written, with so many pages still to come.<br><br>
+        Two years, and I would choose you again in every single one.
+      </p>
+      <p class="letter-sign">Forever yours, Dirgh 🌹</p>
+    </div>
+  </section>
+
+  <!-- PROMISES -->
+  <div class="promise-strip">
+    <p class="section-label">my promises to you</p>
+    <div class="promise-inner" id="promiseStrip">
+      <div class="promise-item"><span class="promise-emoji">🌙</span><p class="promise-text">To always be your safe place, no matter the hour</p></div>
+      <div class="promise-item"><span class="promise-emoji">🌹</span><p class="promise-text">To love you in all your seasons, not just the easy ones</p></div>
+      <div class="promise-item"><span class="promise-emoji">⭐</span><p class="promise-text">To make you feel chosen, every single day</p></div>
+    </div>
+  </div>
+
+  <!-- REASONS -->
+  <section class="section" style="padding-top:1rem;">
+    <p class="section-label">A few reasons I love you</p>
+    <div class="reasons-grid">
+      <div class="reason-card" id="rc0"><span class="reason-icon">🌸</span><p class="reason-title">Your laugh</p><p class="reason-text">It fills every room and every quiet corner of my heart.</p></div>
+      <div class="reason-card" id="rc1"><span class="reason-icon">🌿</span><p class="reason-title">Your kindness</p><p class="reason-text">The way you care — gently, genuinely, without being asked.</p></div>
+      <div class="reason-card" id="rc2"><span class="reason-icon">✨</span><p class="reason-title">Your spark</p><p class="reason-text">You make ordinary moments feel like something worth remembering.</p></div>
+      <div class="reason-card" id="rc3"><span class="reason-icon">🤍</span><p class="reason-title">Just you</p><p class="reason-text">Every little thing that makes you exactly who you are.</p></div>
+    </div>
+  </section>
+
+  <div class="ornament">· · ♥ · ·</div>
+
+  <!-- TIMELINE -->
+  <div class="timeline-wrap">
+    <p class="section-label" style="margin-bottom:3.5rem;">Our story so far</p>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">11 May 2024</p>
+        <h3 class="timeline-title">Where it all began 🌷</h3>
+        <p class="timeline-desc">The day two hearts found each other and decided, quietly and certainly, to never let go. One date on a calendar that changed everything.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">13 May 2025</p>
+        <span class="timeline-tag">at school</span>
+        <h3 class="timeline-title">Our first hug 🤗</h3>
+        <p class="timeline-desc">A hallway, a heartbeat, and the warmth of you. Some embraces change you from the inside — this was one of them. The world got a little smaller and a lot more beautiful in that moment.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">15 May 2025 · 6:28 pm</p>
+        <h3 class="timeline-title">Our first kiss 💋</h3>
+        <p class="timeline-desc">A moment frozen in time — 6:28 in the evening, when the world paused just for the two of us. Some timestamps are worth keeping forever. This is one of them.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">6 February 2026</p>
+        <h3 class="timeline-title">Our first date 🌹</h3>
+        <p class="timeline-desc">Two people, one afternoon, and the slow, wonderful realization that this was exactly where we were supposed to be. Every moment felt like the beginning of something beautiful.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">Every single day</p>
+        <h3 class="timeline-title">Every moment with you ✨</h3>
+        <p class="timeline-desc">Every conversation, every shared silence, every small and quiet joy — all of it a favourite memory. Because every moment spent with you is a gift.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">11 May 2026</p>
+        <h3 class="timeline-title">Two beautiful years ♥</h3>
+        <p class="timeline-desc">Seven hundred and thirty days of choosing each other, and still counting. Happy anniversary, Shruti — here's to forever and a little beyond.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CHOOSE YOU -->
+  <div class="choose-section">
+    <div class="choose-card" id="chooseCard">
+      <span class="choose-line" id="cl0">And if I had to choose again,</span>
+      <span class="choose-line highlight" id="cl1">I would still choose you.</span>
+      <span class="choose-line" id="cl2">Every single time.</span>
+      <span class="choose-heart" id="clh">💖</span>
+    </div>
+  </div>
+
+  <!-- DREAMY CLOSING -->
+  <div class="dreamy-section">
+    <div class="dreamy-card" id="dreamyCard">
+      <p>
+        You are my favourite hello and my hardest goodbye.<br>
+        My home in every storm, my calm in every chaos.<br>
+        With you, even silence feels like a love song.<br><br>
+        Happy second anniversary, my love.<br>
+        Here's to all the years we haven't lived yet —<br>
+        and to living every one of them with you.
+      </p>
+      <span class="dreamy-sign">— Always, Dirgh 🌹</span>
+    </div>
+  </div>
+
+  <!-- VOW -->
+  <div class="vow-section">
+    <p class="vow-text" id="vow">"I didn't fall in love with you.<br>I walked into love with you,<br>with my eyes wide open,<br>choosing to take every step along the way."</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-names">Dirgh & Shruti</p>
+    <p class="footer-date">11 · 05 · 2024 — Always</p>
+    <p class="footer-msg">Two years down. A lifetime to go. 🌸</p>
+    <span class="final-heart">♥</span>
+  </footer>
+
+</main>
+
+<script>
+  // Petals
+  const petalsEl = document.getElementById('petals');
+  const petalSymbols = ['🌸','✿','❀','🌼','🌺'];
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const drift = (Math.random() - 0.5) * 140;
+    p.textContent = petalSymbols[Math.floor(Math.random() * petalSymbols.length)];
+    p.style.cssText = `left:${Math.random()*100}%;--sz:${10+Math.random()*14}px;--d:${8+Math.random()*10}s;--delay:${Math.random()*15}s;--drift:${drift}px;`;
+    petalsEl.appendChild(p);
+  }
+
+  // Floating hearts
+  const heartsEl = document.getElementById('hearts');
+  for (let i = 0; i < 14; i++) {
+    const h = document.createElement('div');
+    h.className = 'fheart';
+    h.textContent = '♥';
+    h.style.cssText = `left:${Math.random()*100}%;--sz:${8+Math.random()*10}px;--d:${10+Math.random()*12}s;--delay:${Math.random()*18}s;`;
+    heartsEl.appendChild(h);
+  }
+
+  // Counter
+  function updateCounter() {
+    const start = new Date('2024-05-11T00:00:00');
+    const now = new Date();
+    const diff = now - start;
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const secs = Math.floor((diff % (1000*60)) / 1000);
+    const months = Math.floor(days / 30.44);
+    const weeks = Math.floor(days / 7);
+    const hours_total = Math.floor(diff / (1000*60*60));
+    document.getElementById('counter').innerHTML =
+      `${days} days &nbsp;·&nbsp; ${hours} hours &nbsp;·&nbsp; ${mins} minutes &nbsp;·&nbsp; ${secs} seconds<br><span style="font-size:.82rem;color:#a89278;font-style:normal;letter-spacing:.08em;">and every single one has been a gift</span>`;
+    document.getElementById('stats-row').innerHTML = `
+      <div class="stat-pill"><span class="stat-num">${months}</span><span class="stat-lbl">Months</span></div>
+      <div class="stat-pill"><span class="stat-num">${weeks}</span><span class="stat-lbl">Weeks</span></div>
+      <div class="stat-pill"><span class="stat-num">${days}</span><span class="stat-lbl">Days</span></div>
+      <div class="stat-pill"><span class="stat-num">${hours_total.toLocaleString()}</span><span class="stat-lbl">Hours</span></div>`;
+  }
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
+  // Scroll animations
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), parseInt(e.target.dataset.delay || 0));
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.timeline-item').forEach((el, i) => { el.dataset.delay = i * 150; obs.observe(el); });
+  document.querySelectorAll('.reason-card').forEach((el, i) => { el.dataset.delay = i * 120; obs.observe(el); });
+  ['qb','letter','vow','dreamyCard','promiseStrip'].forEach(id => { const el = document.getElementById(id); if(el) obs.observe(el); });
+
+  // Choose card stagger
+  const chooseCard = document.getElementById('chooseCard');
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        chooseCard.classList.add('visible');
+        setTimeout(() => document.getElementById('cl0').classList.add('visible'), 200);
+        setTimeout(() => document.getElementById('cl1').classList.add('visible'), 750);
+        setTimeout(() => document.getElementById('cl2').classList.add('visible'), 1250);
+        setTimeout(() => document.getElementById('clh').classList.add('visible'), 1750);
+      }
+    });
+  }, { threshold: 0.3 }).observe(chooseCard);
+</script>
+</body>
+</html>
